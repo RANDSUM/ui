@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, so a roller or games minor that UI has not followed shows up here.
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: alxjrvs/ci/setup-bun@v1
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - name: Major and minor match RANDSUM/randsum's
+        run: bun run check:version
+
+  workflow-lint:
+    uses: alxjrvs/ci/.github/workflows/workflow-lint.yml@v1
