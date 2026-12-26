@@ -1,5 +1,11 @@
 # @randsum/ui
 
+## 11.0.1
+
+### Patch Changes
+
+- Released from its own repository, RANDSUM/ui. It depends on `@randsum/roller` and `@randsum/games` from npm at `^11.0.0`. No change to the components.
+
 ## 11.0.0
 
 ### Major Changes
