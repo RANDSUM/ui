@@ -9,7 +9,7 @@
 [![CI](https://github.com/RANDSUM/randsum/actions/workflows/ci.yml/badge.svg)](https://github.com/RANDSUM/randsum/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/npm/l/@randsum/roller)](https://github.com/RANDSUM/randsum/blob/main/LICENSE)
 
-[Docs](https://randsum.dev/ui/introduction/) · [Releases](https://github.com/RANDSUM/randsum/releases)
+[Docs](https://randsum.dev/ui/introduction/) · [Releases](https://github.com/RANDSUM/ui/releases)
 
 </div>
 

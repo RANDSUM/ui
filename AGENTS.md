@@ -91,7 +91,7 @@ names a Kith.town package, not even as an optional peer.
   server copy's link had it. It is the one
   entry without a size limit (server only). The site renders every roller
   with it through the Astro `Roller` in
-  `apps/site/src/components/rollers/ServerRoller.astro`, alone or as the
+  `apps/site/src/components/rollers/ServerRoller.astro` in RANDSUM/randsum, alone or as the
   `fallback` of a React island.
 - `src/mcp-app.ts`: `<randsum-mcp-app>`, the view an MCP Apps host (Claude)
   shows for the RANDSUM server's `roll` and `roll_game` tools. It speaks the
@@ -125,7 +125,7 @@ names a Kith.town package, not even as an optional peer.
   mark's finish (`outline`, `knockout`), `mark-only` drops the words. It is
   one line of the surrounding text tall (`1lh`), so it never adds height to a
   footer's line. The standalone files are
-  `apps/site/public/brand/rolls-by-randsum*.svg`.
+  `apps/site/public/brand/rolls-by-randsum*.svg` in RANDSUM/randsum.
 - `src/keys.ts`, `src/presets.ts`, `src/check.ts`: data and logic with no
   framework. `presets` builds from the roller's `NOTATION_DOCS` examples, so
   docs and component never drift.
@@ -137,7 +137,7 @@ names a Kith.town package, not even as an optional peer.
   `:host`, each private `--_*` name as `var(--rsui-*, default)`. Custom
   properties inherit through Shadow DOM, so a host sets any public `--rsui-*`
   token on the element or any ancestor; the site maps them onto its `--rs-*`
-  theme in `apps/site/src/components/rollers/rollers.css`.
+  theme in `apps/site/src/components/rollers/rollers.css` in RANDSUM/randsum.
 - `src/styles.css` uses only the private `--_*` names. `src/internal/styles.ts`
   imports both as text and every element adopts the one sheet. There is no
   stylesheet export.
@@ -163,12 +163,36 @@ names a Kith.town package, not even as an optional peer.
 - Reactive properties are `declare`d with defaults set in the constructor
   (class fields would shadow Lit's accessors).
 
+## Repository and releases
+
+This repository was split out of RANDSUM/randsum (`packages/ui/`), history
+included. It depends on the published `@randsum/roller` and `@randsum/games`,
+and RANDSUM/randsum's `@randsum/mcp` and site depend on the published
+`@randsum/ui`.
+
+Every RANDSUM npm package shares its major and minor version with the others;
+only the patch differs. `bun run check:version` (CI, and a weekly run) fails
+when this package's major and minor differ from the newest `@randsum/roller`
+on npm, or when its roller and games ranges are not `^<major>.<minor>.0`.
+
+- A roller minor or major ships: run `bun run check:version -- --fix`, add the
+  CHANGELOG entry and merge.
+- A fix here: raise the patch in `package.json` and add a CHANGELOG entry.
+- A feature here (a minor): release the minor from RANDSUM/randsum first (a
+  minor changeset there raises all four of its packages), then follow it.
+
+`.github/workflows/release.yml` publishes any version npm does not have once
+CI passes on main, with npm Trusted Publishing (environment `npm`, no token),
+and tags it `v<version>`. Never run `npm publish` by hand.
+
 ## Commands
 
 ```bash
-bun run --filter @randsum/ui test        # happy-dom, preloaded by bunfig.toml
-bun run --filter @randsum/ui build       # clean, bunup, scripts/tag-types.ts, scripts/mcp-app-html.ts
-bun run --filter @randsum/ui size
+bun run check            # build, typecheck, Biome, tests, size
+bun run test             # happy-dom, preloaded by bunfig.toml
+bun run build            # clean, bunup, scripts/tag-types.ts, scripts/mcp-app-html.ts
+bun run size
+bun run check:version    # major and minor in step with RANDSUM/randsum
 ```
 
 The build cleans `dist/` itself (bunup's own clean is not awaited and can
@@ -176,5 +200,7 @@ delete fresh chunks), and `scripts/tag-types.ts` appends each element's
 `HTMLElementTagNameMap` entry to its `.d.ts`, because bunup drops
 `declare global` blocks.
 
-The build needs roller's `dist/` (its subpath types resolve from there), so run
-`bun run build` at the root first in a fresh checkout.
+## Merging
+
+Conventional-commit titles. One pull request per ask; squash-merge once CI is
+green.

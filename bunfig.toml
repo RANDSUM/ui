@@ -1,3 +1,11 @@
+[install]
+linker = 'isolated'
+# Supply-chain cooldown for new resolutions: skip any version published less
+# than 7 days ago, as Dependabot's cooldown does. RANDSUM's own packages are
+# adopted the day they ship.
+minimumReleaseAge = 604800 # seconds
+minimumReleaseAgeExcludes = ['@randsum/roller', '@randsum/games']
+
 [test]
 # A happy-dom global environment, so the tests can mount the custom elements
 # and the React and Vue wrappers under bun:test.

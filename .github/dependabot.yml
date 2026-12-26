@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: 'bun'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    cooldown:
+      default-days: 7
+      exclude: ['@randsum/*']
+    # Roller and games ranges move with `bun run check:version -- --fix`, so
+    # their major and minor stay in step with this package's own.
+    ignore:
+      - dependency-name: '@randsum/*'
+    groups:
+      minor-patch:
+        update-types: ['minor', 'patch']
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    cooldown:
+      default-days: 7
