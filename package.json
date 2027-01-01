@@ -1,7 +1,7 @@
 {
   "name": "@randsum/ui",
   "description": "Dice roller Web Components for the RANDSUM ecosystem: one element in three sizes, its parts, React and Vue wrappers, and React Native components",
-  "version": "11.0.1",
+  "version": "12.0.0",
   "type": "module",
   "private": false,
   "files": [
@@ -298,8 +298,8 @@
     "randsum"
   ],
   "dependencies": {
-    "@randsum/games": "^11.0.0",
-    "@randsum/roller": "^11.0.0",
+    "@randsum/games": "^12.0.0",
+    "@randsum/roller": "^12.0.0",
     "lit": "3.3.3"
   },
   "peerDependencies": {
@@ -365,7 +365,7 @@
   "size-limit": [
     {
       "path": "dist/check.js",
-      "limit": "20.3 KB"
+      "limit": "20.8 KB"
     },
     {
       "path": "dist/game-roll.js",
@@ -425,7 +425,7 @@
     },
     {
       "path": "dist/native/use-roller.js",
-      "limit": "23.8 KB"
+      "limit": "24.3 KB"
     },
     {
       "path": "dist/notation-field.js",
@@ -477,11 +477,11 @@
     },
     {
       "path": "dist/react/table-roller.js",
-      "limit": "31.3 KB"
+      "limit": "31.8 KB"
     },
     {
       "path": "dist/react/use-roller.js",
-      "limit": "23.8 KB"
+      "limit": "24.3 KB"
     },
     {
       "path": "dist/readout.js",
@@ -497,7 +497,7 @@
     },
     {
       "path": "dist/roller-state.js",
-      "limit": "23.55 KB"
+      "limit": "24.05 KB"
     },
     {
       "path": "dist/roller.js",
@@ -509,7 +509,7 @@
     },
     {
       "path": "dist/scope.js",
-      "limit": "34 KB"
+      "limit": "34.5 KB"
     },
     {
       "path": "dist/status-line.js",
@@ -521,7 +521,7 @@
     },
     {
       "path": "dist/table-roller.js",
-      "limit": "31.05 KB"
+      "limit": "31.55 KB"
     },
     {
       "path": "dist/timeline.js",
@@ -565,11 +565,11 @@
     },
     {
       "path": "dist/vue/table-roller.js",
-      "limit": "31.25 KB"
+      "limit": "31.75 KB"
     },
     {
       "path": "dist/vue/use-roller.js",
-      "limit": "23.65 KB"
+      "limit": "24.15 KB"
     },
     {
       "path": "dist/game-card.js",
@@ -585,11 +585,11 @@
     },
     {
       "path": "dist/react/scope.js",
-      "limit": "34.3 KB"
+      "limit": "34.8 KB"
     },
     {
       "path": "dist/vue/scope.js",
-      "limit": "34.1 KB"
+      "limit": "34.6 KB"
     }
   ],
   "trustedDependencies": [
