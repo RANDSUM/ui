@@ -1,5 +1,11 @@
 # @randsum/ui
 
+## 12.0.0
+
+### Major Changes
+
+- Follows `@randsum/roller` and `@randsum/games` 12.0.0, which implement RANDSUM Dice Notation 1.0.0. The dice keys lose the retired `**`, and a roll's steps show the new rounding functions (`floor`, `ceil`, `round`, `abs`), fractions inside them and weighted counts.
+
 ## 11.0.1
 
 ### Patch Changes

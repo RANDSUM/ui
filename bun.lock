@@ -5,8 +5,8 @@
     "": {
       "name": "@randsum/ui",
       "dependencies": {
-        "@randsum/games": "^11.0.0",
-        "@randsum/roller": "^11.0.0",
+        "@randsum/games": "^12.0.0",
+        "@randsum/roller": "^12.0.0",
         "lit": "3.3.3",
       },
       "devDependencies": {
@@ -367,9 +367,9 @@
 
     "@parse5/tools": ["@parse5/tools@0.3.0", "", { "dependencies": { "parse5": "^7.0.0" } }, "sha512-zxRyTHkqb7WQMV8kTNBKWb1BeOFUKXBXTBWuxg9H9hfvQB3IwP6Iw2U75Ia5eyRxPNltmY7E8YAlz6zWwUnjKg=="],
 
-    "@randsum/games": ["@randsum/games@11.0.0", "", { "dependencies": { "@randsum/roller": "~11.0.0" } }, "sha512-ZqjEw1lHQzhZPzrsLXnW5HNeoP3xfjWXZKf3SesupzJ68/t9LNBkXBD0s6IGPE2vjNPN5OiQcaEgzQrNBB9ILQ=="],
+    "@randsum/games": ["@randsum/games@12.0.0", "", { "dependencies": { "@randsum/roller": "~12.0.0" } }, "sha512-gzHDZAVS5RdqhBcLEhTurop5nbIFkjPJr7TY5zV53hpMH2PxRdcVW2l0rlP3xqsNFde6MNVPaPLPEdAzT5u0xA=="],
 
-    "@randsum/roller": ["@randsum/roller@11.0.0", "", {}, "sha512-XoTgxZPqLPA+snACH9KVo2CB6+TO6D5CoS7gD5qW9SKOsl0iSG4OxXniPMTP+7XtQSLOKjuzf4DyH7qnhEU20g=="],
+    "@randsum/roller": ["@randsum/roller@12.0.0", "", {}, "sha512-gDVu3jVYJ05i0L/fYfrUReUJkySojsXuinUs6YAk1Dw5rsH2LUjxw6KB/TejC2R2q20Q9ReUzP0cFP57ckwAkw=="],
 
     "@react-native/asset-utils": ["@react-native/asset-utils@0.89.0", "", {}, "sha512-vegxXVocblwpQQnHJQ3oBpwem6hhcNCdBMIzN+RxS306b5Ur/6SMA6KxOld8+ke0qJPLbSIio/VBx9iWJrZ+Tg=="],
 
